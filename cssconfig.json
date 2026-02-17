@@ -1,0 +1,8 @@
+{
+    "inputDirectories": [
+        "styles"
+    ],
+    "outputFile": "./dist/main.css",
+    "pretty": false,
+    "FilenameTag": "relative"
+}

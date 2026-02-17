@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="/dist/main.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstapi.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Agendar Serviço - AgendaAI</title>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-brand">AgendaAI</div>
+      <div class="navbar-menu">
+        <a href="index.html">Início</a>
+        <a href="search.html">Buscar</a>
+        <a id="navProfile" href="profile.html" style="display: none">Perfil</a>
+        <a id="navLogin" href="login.html">Login</a>
+        <button
+          id="navLogout"
+          class="btn btn-sm btn-danger"
+          style="display: none"
+        >
+          Sair
+        </button>
+      </div>
+    </nav>
+
+    <!-- Container do Agendamento -->
+    <div style="padding: 2rem 1rem; background: #f3f4f6; min-height: 100vh">
+      <div id="bookingContainer" class="booking-container">
+        <!-- Coluna 1: Detalhes do Serviço -->
+        <div class="service-details">
+          <img
+            id="serviceImage"
+            class="service-hero-image"
+            src=""
+            alt="Serviço"
+          />
+          <div class="service-details-body">
+            <h1 id="serviceName"></h1>
+
+            <div class="service-meta">
+              <div class="meta-item">
+                <span class="meta-label">Categoria</span>
+                <span class="meta-value" id="serviceCategory"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Duração</span>
+                <span class="meta-value" id="serviceDuration"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Preço</span>
+                <span class="meta-value" id="servicePrice"></span>
+              </div>
+            </div>
+
+            <div class="service-rating-large">
+              <span id="serviceRating">⭐</span>
+            </div>
+
+            <p class="service-description" id="serviceDescription"></p>
+
+            <div class="service-amenities">
+              <h3 class="amenities-title">Comodidades</h3>
+              <div class="amenities-list" id="amenitiesList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Formulário de Agendamento -->
+        <div class="booking-form-section">
+          <h2>Agendar Serviço</h2>
+
+          <div id="alertContainer"></div>
+
+          <form class="booking-form" id="bookingForm">
+            <!-- Data -->
+            <div class="form-section">
+              <label class="form-section-title">📅 Data do Agendamento</label>
+              <div class="date-group">
+                <input type="date" id="appointmentDate" required />
+              </div>
+            </div>
+
+            <!-- Horários Disponíveis -->
+            <div class="form-section">
+              <label class="form-section-title">⏰ Horário</label>
+              <div class="time-slots" id="timeSlotsContainer">
+                <!-- Será preenchido via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Profissional -->
+            <div class="form-section">
+              <label class="form-section-title"
+                >👤 Profissional (opcional)</label
+              >
+              <div class="professional-select" id="professionalsContainer">
+                <!-- Será preenchido via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Notas Adicionais -->
+            <div class="form-section">
+              <label class="form-section-title">📝 Observações</label>
+              <textarea
+                id="notes"
+                placeholder="Adicione observações adicionais (opcional)"
+                style="
+                  width: 100%;
+                  padding: 0.75rem;
+                  border: 1px solid #d1d5db;
+                  border-radius: 0.5rem;
+                "
+              ></textarea>
+            </div>
+
+            <!-- Resumo -->
+            <div class="booking-summary">
+              <div class="summary-item">
+                <span>Serviço</span>
+                <span id="summaryService">-</span>
+              </div>
+              <div class="summary-item">
+                <span>Data</span>
+                <span id="summaryDate">-</span>
+              </div>
+              <div class="summary-item">
+                <span>Horário</span>
+                <span id="summaryTime">-</span>
+              </div>
+              <div class="summary-item">
+                <span>Duração</span>
+                <span id="summaryDuration">-</span>
+              </div>
+              <div class="summary-item">
+                <span>Total</span>
+                <span id="summaryPrice">-</span>
+              </div>
+            </div>
+
+            <!-- Botão Confirmar -->
+            <button type="submit" class="booking-btn" id="submitBtn">
+              <span id="submitText">Confirmar Agendamento</span>
+              <span
+                id="submitSpinner"
+                style="display: none"
+                class="spinner"
+              ></span>
+            </button>
+
+            <!-- Voltar -->
+            <button
+              type="button"
+              class="btn btn-secondary btn-block"
+              onclick="history.back()"
+            >
+              Voltar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/booking.js"></script>
+  </body>
+</html>

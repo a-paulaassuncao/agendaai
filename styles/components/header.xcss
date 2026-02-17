@@ -1,0 +1,16 @@
+.header {
+    padding: 24px;
+}
+
+.header h1 {
+    font-size: 24px;
+}
+
+.header span {
+    color: var(--color-primary);
+}
+
+.header p {
+    color: var(--text-secondary);
+    margin-top: 4px;
+}

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="/dist/main.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Login - AgendaAI</title>
+  </head>
+
+  <body>
+    <!-- <div>
+      <a href="/index.html">AgendaAI</a>
+    </div> -->
+    <div class="auth-container">
+      <div class="auth-box">
+        <!-- Header -->
+        <div class="auth-header">
+          <h1>AgendaAI</h1>
+          <p>Faça login para agendar seus serviços</p>
+        </div>
+
+        <!-- Alertas -->
+        <div id="alertContainer"></div>
+
+        <!-- Formulário de Login -->
+        <form class="auth-form" id="loginForm">
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="seu@email.com"
+              required
+              aria-label="Email"
+            />
+            <span class="form-error-message"
+              >Por favor, insira um email válido</span
+            >
+          </div>
+
+          <!-- Senha -->
+          <div class="form-group">
+            <label for="password">Senha</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              required
+              aria-label="Senha"
+            />
+            <span class="form-error-message">Senha é obrigatória</span>
+          </div>
+
+          <!-- Lembrar senha -->
+          <div class="forgot-password">
+            <a href="#">Esqueceu a senha?</a>
+          </div>
+
+          <!-- Botão Login -->
+          <button type="submit" class="submit-btn">
+            <span id="submitText">Entrar</span>
+            <span
+              id="submitSpinner"
+              style="display: none"
+              class="spinner"
+            ></span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <div class="auth-divider-line"></div>
+          <span>Ou</span>
+          <div class="auth-divider-line"></div>
+        </div>
+
+        <!-- Registro -->
+        <p class="auth-footer">
+          Não tem uma conta? <a href="register.html">Criar uma agora</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      /**
+       * Script de Login
+       * ================
+       * Este script cuida de:
+       * 1. Validação do formulário
+       * 2. Envio de dados ao servidor
+       * 3. Armazenamento do token
+       * 4. Redirecionamento ao home
+       */
+
+      const loginForm = document.getElementById("loginForm");
+      const alertContainer = document.getElementById("alertContainer");
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // Limpar alertas anteriores
+        alertContainer.innerHTML = "";
+
+        // Pegar valores
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        // Validação básica
+        if (!email || !password) {
+          showAlert("Por favor, preencha todos os campos", "error");
+          return;
+        }
+
+        // Mostrar loading
+        const submitBtn = loginForm.querySelector(".submit-btn");
+        const submitText = document.getElementById("submitText");
+        const submitSpinner = document.getElementById("submitSpinner");
+
+        submitBtn.disabled = true;
+        submitText.style.display = "none";
+        submitSpinner.style.display = "inline-block";
+
+        try {
+          // Fazer requisição ao servidor
+          const response = await fetch("http://localhost:3000/api/auth/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email, password }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            // Salvar token no localStorage
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("user", JSON.stringify(data.user));
+
+            showAlert(
+              "Login realizado com sucesso! Redirecionando...",
+              "success",
+            );
+
+            // Redirecionar após 1.5 segundos
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 1500);
+          } else {
+            showAlert(data.message || "Erro ao fazer login", "error");
+          }
+        } catch (error) {
+          console.error("Erro:", error);
+          showAlert("Erro de conexão. Tente novamente.", "error");
+        } finally {
+          // Restaurar estado do botão
+          submitBtn.disabled = false;
+          submitText.style.display = "inline";
+          submitSpinner.style.display = "none";
+        }
+      });
+
+      /**
+       * Função auxiliar para mostrar alertas
+       * @param {string} message - Mensagem a mostrar
+       * @param {string} type - Tipo de alerta: 'success', 'error', 'warning', 'info'
+       */
+      function showAlert(message, type) {
+        const alert = document.createElement("div");
+        alert.className = `alert alert-${type}`;
+        alert.innerHTML = `
+        <span>${message}</span>
+      `;
+        alertContainer.appendChild(alert);
+
+        // Auto-remover após 5 segundos
+        setTimeout(() => {
+          alert.style.opacity = "0";
+          alert.style.transition = "opacity 0.3s";
+          setTimeout(() => alert.remove(), 300);
+        }, 5000);
+      }
+    </script>
+  </body>
+</html>

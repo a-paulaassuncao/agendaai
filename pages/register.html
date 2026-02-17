@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="/dist/main.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Registro - AgendaAI</title>
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <div class="auth-box">
+        <!-- Header -->
+        <div class="auth-header">
+          <h1>AgendaAI</h1>
+          <p>Crie sua conta e comece a agendar</p>
+        </div>
+
+        <!-- Alertas -->
+        <div id="alertContainer"></div>
+
+        <!-- Formulário de Registro -->
+        <form class="auth-form" id="registerForm">
+          <!-- Nome -->
+          <div class="form-group">
+            <label for="name">Nome Completo</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Seu nome"
+              required
+              aria-label="Nome completo"
+            />
+            <span class="form-error-message">Nome é obrigatório</span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="seu@email.com"
+              required
+              aria-label="Email"
+            />
+            <span class="form-error-message"
+              >Por favor, insira um email válido</span
+            >
+          </div>
+
+          <!-- Senha -->
+          <div class="form-group">
+            <label for="password">Senha</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              required
+              minlength="6"
+              aria-label="Senha"
+            />
+            <span class="form-error-message"
+              >Senha deve ter pelo menos 6 caracteres</span
+            >
+          </div>
+
+          <!-- Confirmar Senha -->
+          <div class="form-group">
+            <label for="confirmPassword">Confirmar Senha</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="••••••••"
+              required
+              aria-label="Confirmar senha"
+            />
+            <span class="form-error-message">As senhas não correspondem</span>
+          </div>
+
+          <!-- Botão Registrar -->
+          <button type="submit" class="submit-btn">
+            <span id="submitText">Criar Conta</span>
+            <span
+              id="submitSpinner"
+              style="display: none"
+              class="spinner"
+            ></span>
+          </button>
+        </form>
+
+        <!-- Login -->
+        <p class="auth-footer">
+          Já tem uma conta? <a href="login.html">Fazer login</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      /**
+       * Script de Registro
+       * ===================
+       * Este script cuida de:
+       * 1. Validação do formulário
+       * 2. Verificação de senhas iguais
+       * 3. Envio de dados ao servidor
+       * 4. Redirecionamento ao login
+       */
+
+      const registerForm = document.getElementById("registerForm");
+      const alertContainer = document.getElementById("alertContainer");
+
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // Limpar alertas anteriores
+        alertContainer.innerHTML = "";
+
+        // Pegar valores
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        // Validação básica
+        if (!name || !email || !password || !confirmPassword) {
+          showAlert("Por favor, preencha todos os campos", "error");
+          return;
+        }
+
+        // Verificar se as senhas são iguais
+        if (password !== confirmPassword) {
+          showAlert("As senhas não correspondem", "error");
+          return;
+        }
+
+        // Verificar tamanho mínimo da senha
+        if (password.length < 6) {
+          showAlert("Senha deve ter pelo menos 6 caracteres", "error");
+          return;
+        }
+
+        // Mostrar loading
+        const submitBtn = registerForm.querySelector(".submit-btn");
+        const submitText = document.getElementById("submitText");
+        const submitSpinner = document.getElementById("submitSpinner");
+
+        submitBtn.disabled = true;
+        submitText.style.display = "none";
+        submitSpinner.style.display = "inline-block";
+
+        try {
+          // Fazer requisição ao servidor
+          const response = await fetch(
+            "http://localhost:3000/api/auth/register",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ name, email, password }),
+            },
+          );
+
+          const data = await response.json();
+
+          if (response.ok) {
+            showAlert(
+              "Conta criada com sucesso! Redirecionando ao login...",
+              "success",
+            );
+
+            // Redirecionar após 2 segundos
+            setTimeout(() => {
+              window.location.href = "login.html";
+            }, 2000);
+          } else {
+            showAlert(data.message || "Erro ao criar conta", "error");
+          }
+        } catch (error) {
+          console.error("Erro:", error);
+          showAlert("Erro de conexão. Tente novamente.", "error");
+        } finally {
+          // Restaurar estado do botão
+          submitBtn.disabled = false;
+          submitText.style.display = "inline";
+          submitSpinner.style.display = "none";
+        }
+      });
+
+      /**
+       * Função auxiliar para mostrar alertas
+       * @param {string} message - Mensagem a mostrar
+       * @param {string} type - Tipo de alerta: 'success', 'error', 'warning', 'info'
+       */
+      function showAlert(message, type) {
+        const alert = document.createElement("div");
+        alert.className = `alert alert-${type}`;
+        alert.innerHTML = `
+        <span>${message}</span>
+      `;
+        alertContainer.appendChild(alert);
+
+        // Auto-remover após 5 segundos
+        setTimeout(() => {
+          alert.style.opacity = "0";
+          alert.style.transition = "opacity 0.3s";
+          setTimeout(() => alert.remove(), 300);
+        }, 5000);
+      }
+    </script>
+  </body>
+</html>

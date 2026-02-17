@@ -1,0 +1,317 @@
+/* ========================================
+   PÁGINA DE AGENDAMENTO E SERVIÇOS
+   ========================================
+*/
+
+.booking-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-md);
+}
+
+/* Coluna esquerda - informações do serviço */
+.service-details {
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.service-hero-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  background: var(--color-gray-light);
+}
+
+.service-details-body {
+  padding: var(--spacing-xl);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-medium);
+  border-top: none;
+}
+
+.service-details h1 {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-black);
+}
+
+.service-meta {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-gray-light);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-label {
+  color: var(--color-gray-dark);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.meta-value {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-black);
+}
+
+.service-rating-large {
+  font-size: var(--font-size-lg);
+  color: #fbbf24;
+  font-weight: var(--font-weight-bold);
+}
+
+.service-description {
+  color: var(--color-gray-dark);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-lg);
+}
+
+.service-amenities {
+  margin-bottom: var(--spacing-lg);
+}
+
+.amenities-title {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-md);
+}
+
+.amenities-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.amenity {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.amenity-icon {
+  font-size: var(--font-size-2xl);
+}
+
+.amenity-name {
+  font-size: var(--font-size-sm);
+}
+
+/* Coluna direita - formulário de agendamento */
+.booking-form-section {
+  background: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-gray-medium);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.booking-form-section h2 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-black);
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.form-section-title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-black);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Seleção de data */
+.date-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-group input[type="date"] {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--color-gray-medium);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+}
+
+.date-picker-wrapper {
+  position: relative;
+}
+
+/* Seleção de hora - slots disponíveis */
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+.time-slot {
+  padding: var(--spacing-md);
+  border: 2px solid var(--color-gray-medium);
+  background: var(--color-white);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+}
+
+.time-slot:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.time-slot.selected {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.time-slot.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--color-gray-light);
+}
+
+/* Seleção de profissional */
+.professional-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.professional-option {
+  padding: var(--spacing-md);
+  border: 2px solid var(--color-gray-medium);
+  background: var(--color-white);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.professional-option:hover {
+  border-color: var(--color-primary);
+}
+
+.professional-option.selected {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.professional-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-gray-light);
+}
+
+.professional-info h4 {
+  margin-bottom: 2px;
+}
+
+.professional-info p {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-dark);
+}
+
+/* Resumo do agendamento */
+.booking-summary {
+  background: var(--color-gray-light);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.summary-item:last-child {
+  margin-bottom: 0;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-gray-medium);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-base);
+}
+
+/* Botão de confirmação */
+.booking-btn {
+  width: 100%;
+  padding: var(--spacing-md);
+  background: var(--color-success);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.booking-btn:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.booking-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .booking-container {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form-section {
+    position: static;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .service-details-body {
+    padding: var(--spacing-lg);
+  }
+
+  .booking-form-section {
+    padding: var(--spacing-lg);
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .amenities-list {
+    grid-template-columns: 1fr;
+  }
+}

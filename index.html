@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AgendaAI - Plataforma de agendamento para serviços de beleza e bem-estar"
+    />
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="./dist/main.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>AgendaAI - Agendamento de Serviços de Beleza</title>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <a href="#">AgendaAI</a>
+      </div>
+      <div class="navbar-menu">
+        <a href="index.html" class="active">Início</a>
+        <a href="./pages/search.html">Buscar</a>
+        <a id="navProfile" href="./pages/profile.html" style="display: none"
+          >Perfil</a
+        >
+        <a id="navLogin" href="./pages/login.html">Login</a>
+        <button
+          id="navLogout"
+          class="btn btn-sm btn-danger"
+          style="display: none"
+        >
+          Sair
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <h1>Bem-vindo ao AgendaAI 🎯</h1>
+        <p>Agende seus serviços de beleza e bem-estar com facilidade</p>
+      </div>
+    </section>
+
+    <!-- BUSCA -->
+    <section class="search-section">
+      <div class="container">
+        <div class="search-container">
+          <form class="search-input-wrapper" id="searchForm">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar barbearias, salões, massagem..."
+              aria-label="Buscar serviços"
+            />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section class="categories">
+      <div class="container">
+        <h2>Explore por Categoria</h2>
+        <div class="categories-grid" id="categoriesContainer">
+          <button class="category-btn" data-category="barbearia">
+            <span class="category-icon">✂️</span>
+            Barbearia
+          </button>
+          <button class="category-btn" data-category="salao">
+            <span class="category-icon">💇</span>
+            Salão
+          </button>
+          <button class="category-btn" data-category="estetica">
+            <span class="category-icon">💅</span>
+            Estética
+          </button>
+          <button class="category-btn" data-category="massagem">
+            <span class="category-icon">💆</span>
+            Massagem
+          </button>
+          <button class="category-btn" data-category="spa">
+            <span class="category-icon">🧖</span>
+            Spa
+          </button>
+          <button class="category-btn" data-category="depilacao">
+            <span class="category-icon">✨</span>
+            Depilação
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS POPULARES -->
+    <section class="services-section">
+      <div class="container">
+        <h2>Serviços Populares</h2>
+        <div class="services-grid" id="servicesContainer">
+          <!-- Será preenchido via JavaScript -->
+          <div class="empty-state">
+            <div class="empty-state-icon">⏳</div>
+            <p>Carregando serviços...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (opcional) -->
+    <footer
+      style="
+        background: #f3f4f6;
+        padding: 2rem;
+        text-align: center;
+        color: #6b7280;
+        margin-top: 3rem;
+      "
+    >
+      <p>&copy; 2026 AgendaAI. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

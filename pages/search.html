@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="/dist/main.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstapi.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Buscar Serviços - AgendaAI</title>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-brand">AgendaAI</div>
+      <div class="navbar-menu">
+        <a href="index.html">Início</a>
+        <a href="search.html" class="active">Buscar</a>
+        <a id="navProfile" href="profile.html" style="display: none">Perfil</a>
+        <a id="navLogin" href="login.html">Login</a>
+        <button
+          id="navLogout"
+          class="btn btn-sm btn-danger"
+          style="display: none"
+        >
+          Sair
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <h1>Encontre Serviços 🔍</h1>
+        <p>Busque e filtre pelos serviços que você procura</p>
+      </div>
+    </section>
+
+    <!-- BUSCA E FILTROS -->
+    <section class="search-section">
+      <div class="container">
+        <form class="search-input-wrapper" id="searchForm">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar por nome, categoria ou localização..."
+            aria-label="Buscar serviços"
+          />
+          <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="categories" style="padding: 1.5rem 1rem">
+      <div class="container">
+        <h3 style="margin-bottom: 1rem">Filtros</h3>
+        <div class="categories-grid" id="filtersContainer">
+          <button class="category-btn active" data-filter="all">
+            <span class="category-icon">⭐</span>
+            Todos
+          </button>
+          <button class="category-btn" data-filter="barbearia">
+            <span class="category-icon">✂️</span>
+            Barbearia
+          </button>
+          <button class="category-btn" data-filter="salao">
+            <span class="category-icon">💇</span>
+            Salão
+          </button>
+          <button class="category-btn" data-filter="estetica">
+            <span class="category-icon">💅</span>
+            Estética
+          </button>
+          <button class="category-btn" data-filter="massagem">
+            <span class="category-icon">💆</span>
+            Massagem
+          </button>
+          <button class="category-btn" data-filter="spa">
+            <span class="category-icon">🧖</span>
+            Spa
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="services-section">
+      <div class="container">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+          "
+        >
+          <h2>Resultados da Busca</h2>
+          <select
+            id="sortBy"
+            style="
+              padding: 0.5rem;
+              border: 1px solid #d1d5db;
+              border-radius: 0.5rem;
+            "
+          >
+            <option value="relevance">Mais Relevantes</option>
+            <option value="rating">Melhor Avaliação</option>
+            <option value="newest">Mais Novos</option>
+          </select>
+        </div>
+
+        <div class="services-grid" id="searchResultsContainer">
+          <!-- Será preenchido via JavaScript -->
+          <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            <p>Faça uma busca para ver resultados</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      style="
+        background: #f3f4f6;
+        padding: 2rem;
+        text-align: center;
+        color: #6b7280;
+        margin-top: 3rem;
+      "
+    >
+      <p>&copy; 2026 AgendaAI. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+  </body>
+</html>
